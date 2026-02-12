@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Will You Be My Valentine?</title>
+<style>
+
+body {
+
+    background-color: #ffccd5;
+
+    text-align: center;
+
+    font-family: Arial, sans-serif;
+
+    overflow: hidden;
+
+}
+
+h1 {
+
+    margin-top: 100px;
+
+    font-size: 40px;
+
+    color: #d6336c;
+
+}
+
+button {
+
+    font-size: 20px;
+
+    padding: 10px 25px;
+
+    margin: 20px;
+
+    border-radius: 10px;
+
+    border: none;
+
+    cursor: pointer;
+
+    transition: 0.3s;
+
+}
+
+#yesBtn {
+
+    background-color: #ff4d6d;
+
+    color: white;
+
+}
+
+#noBtn {
+
+    background-color: white;
+
+    color: #ff4d6d;
+
+    position: absolute;
+
+}
+
+#message {
+
+    font-size: 28px;
+
+    margin-top: 30px;
+
+    color: #c9184a;
+
+}
+</style>
+</head>
+<body>
+<h1>Will you be my Valentine? 💕</h1>
+<button id="yesBtn">Yes 😍</button>
+<button id="noBtn">No 😏</button>
+<div id="message"></div>
+<script>
+
+let noBtn = document.getElementById("noBtn");
+
+let yesBtn = document.getElementById("yesBtn");
+
+let message = document.getElementById("message");
+
+noBtn.addEventListener("mouseover", function() {
+
+    let x = Math.random() * window.innerWidth;
+
+    let y = Math.random() * window.innerHeight;
+
+    noBtn.style.left = x + "px";
+
+    noBtn.style.top = y + "px";
+
+});
+
+yesBtn.addEventListener("click", function() {
+
+    message.innerHTML = "Now you are officially mine 😌❤️";
+
+});
+</script>
+</body>
+</html>
+ 
