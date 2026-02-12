@@ -71,6 +71,28 @@ button {
     color: #c9184a;
 
 }
+
+/* Heart floating animation */
+
+@keyframes floatUp {
+
+    0% {
+
+        transform: translateY(0);
+
+        opacity: 1;
+
+    }
+
+    100% {
+
+        transform: translateY(-100vh);
+
+        opacity: 0;
+
+    }
+
+}
 </style>
 </head>
 <body>
@@ -78,6 +100,8 @@ button {
 <button id="yesBtn">Yes 😍</button>
 <button id="noBtn">No 😏</button>
 <div id="message"></div>
+<!-- Confetti Library -->
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
 <script>
 
 let noBtn = document.getElementById("noBtn");
@@ -85,6 +109,8 @@ let noBtn = document.getElementById("noBtn");
 let yesBtn = document.getElementById("yesBtn");
 
 let message = document.getElementById("message");
+
+// Make No button run away
 
 noBtn.addEventListener("mouseover", function() {
 
@@ -98,12 +124,50 @@ noBtn.addEventListener("mouseover", function() {
 
 });
 
+// When Yes is clicked
+
 yesBtn.addEventListener("click", function() {
 
-    message.innerHTML = "Now you are officially mine 😌❤️";
+    message.innerHTML = "YAYYYY 💖 You are officially mine 😌❤️";
+
+    // Confetti explosion
+
+    confetti({
+
+        particleCount: 200,
+
+        spread: 120,
+
+        origin: { y: 0.6 }
+
+    });
+
+    // Floating hearts
+
+    for (let i = 0; i < 30; i++) {
+
+        let heart = document.createElement("div");
+
+        heart.innerHTML = "💗";
+
+        heart.style.position = "fixed";
+
+        heart.style.left = Math.random() * 100 + "vw";
+
+        heart.style.top = "100vh";
+
+        heart.style.fontSize = (Math.random() * 20 + 20) + "px";
+
+        heart.style.animation = "floatUp 3s linear forwards";
+
+        document.body.appendChild(heart);
+
+    }
 
 });
 </script>
 </body>
 </html>
+ 
+
  
