@@ -1,61 +1,139 @@
 <!DOCTYPE html>
 <html>
 <head>
-<title>Will You Be My Valentine?</title>
+<title>Will You Be My Valentine Mera Pyaara Baccha?</title>
 <style>
+
 body {
-   background-color: #ffccd5;
-   text-align: center;
-   font-family: Arial, sans-serif;
-   overflow: hidden;
-   margin: 0;
+
+    background-color: #ffccd5;
+
+    text-align: center;
+
+    font-family: Arial, sans-serif;
+
+    overflow: hidden;
+
+    margin: 0;
+
 }
+
 h1 {
-   margin-top: 100px;
-   font-size: 40px;
-   color: #d6336c;
+
+    margin-top: 100px;
+
+    font-size: 40px;
+
+    color: #d6336c;
+
 }
+
 button {
-   font-size: 20px;
-   padding: 10px 25px;
-   margin: 20px;
-   border-radius: 10px;
-   border: none;
-   cursor: pointer;
-   transition: 0.3s;
+
+    font-size: 20px;
+
+    padding: 10px 25px;
+
+    margin: 20px;
+
+    border-radius: 10px;
+
+    border: none;
+
+    cursor: pointer;
+
+    transition: 0.3s;
+
 }
+
 #yesBtn {
-   background-color: #ff4d6d;
-   color: white;
+
+    background-color: #ff4d6d;
+
+    color: white;
+
 }
+
 #noBtn {
-   background-color: white;
-   color: #ff4d6d;
-   position: absolute;
+
+    background-color: white;
+
+    color: #ff4d6d;
+
+    position: absolute;
+
 }
+
 #message {
-   font-size: 28px;
-   margin-top: 30px;
-   color: #c9184a;
+
+    font-size: 28px;
+
+    margin-top: 30px;
+
+    color: #c9184a;
+
 }
-/* Floating animation */
-@keyframes floatUp {
-   0% { transform: translateY(0); opacity: 1; }
-   100% { transform: translateY(-100vh); opacity: 0; }
+
+/* Floating hearts animation */
+
+@keyframes floatCrazy {
+
+    0% {
+
+        transform: translate(0, 0) rotate(0deg);
+
+        opacity: 1;
+
+    }
+
+    50% {
+
+        transform: translate(30px, -50vh) rotate(180deg);
+
+    }
+
+    100% {
+
+        transform: translate(-30px, -100vh) rotate(360deg);
+
+        opacity: 0;
+
+    }
+
 }
+
+/* Confetti falling animation */
+
+@keyframes fallCrazy {
+
+    0% {
+
+        transform: translate(0, 0) rotate(0deg);
+
+    }
+
+    100% {
+
+        transform: translate(50px, 100vh) rotate(720deg);
+
+        opacity: 0;
+
+    }
+
+}
+
 .confetti {
-   position: fixed;
-   width: 10px;
-   height: 10px;
-   top: 0;
-   opacity: 0.8;
-   animation: fall 3s linear forwards;
-}
-@keyframes fall {
-   to {
-       transform: translateY(100vh) rotate(720deg);
-       opacity: 0;
-   }
+
+    position: fixed;
+
+    width: 10px;
+
+    height: 10px;
+
+    top: -10px;
+
+    opacity: 0.9;
+
 }
 </style>
 </head>
@@ -65,43 +143,83 @@ button {
 <button id="noBtn">No 😏</button>
 <div id="message"></div>
 <script>
+
 let noBtn = document.getElementById("noBtn");
+
 let yesBtn = document.getElementById("yesBtn");
+
 let message = document.getElementById("message");
-// Make No button move
+
+// Move No button
+
 noBtn.addEventListener("mouseover", function() {
-   let x = Math.random() * window.innerWidth;
-   let y = Math.random() * window.innerHeight;
-   noBtn.style.left = x + "px";
-   noBtn.style.top = y + "px";
+
+    let x = Math.random() * window.innerWidth;
+
+    let y = Math.random() * window.innerHeight;
+
+    noBtn.style.left = x + "px";
+
+    noBtn.style.top = y + "px";
+
 });
+
 yesBtn.addEventListener("click", function() {
-   message.innerHTML = "YAYYYY 💖 You are officially mine 😌❤️";
-   // Confetti effect
-   for (let i = 0; i < 100; i++) {
-       let confetti = document.createElement("div");
-       confetti.classList.add("confetti");
-       confetti.style.left = Math.random() * 100 + "vw";
-       confetti.style.backgroundColor =
-           ["#ff4d6d", "#ff85a1", "#ffc2d1", "#ffb3c6"][Math.floor(Math.random() * 4)];
-       document.body.appendChild(confetti);
-       setTimeout(() => confetti.remove(), 3000);
-   }
-   // Floating hearts
-   for (let i = 0; i < 30; i++) {
-       let heart = document.createElement("div");
-       heart.innerHTML = "💗";
-       heart.style.position = "fixed";
-       heart.style.left = Math.random() * 100 + "vw";
-       heart.style.top = "100vh";
-       heart.style.fontSize = (Math.random() * 20 + 20) + "px";
-       heart.style.animation = "floatUp 3s linear forwards";
-       document.body.appendChild(heart);
-   }
+
+    message.innerHTML = "YAYYYY 💖 Obviously you have say YES😌❤️";
+
+    // Confetti
+
+    for (let i = 0; i < 120; i++) {
+
+        let conf = document.createElement("div");
+
+        conf.classList.add("confetti");
+
+        conf.style.left = Math.random() * 100 + "vw";
+
+        conf.style.backgroundColor =
+
+            ["#ff4d6d", "#ff85a1", "#ffc2d1", "#ffb3c6", "#ffffff"][Math.floor(Math.random() * 5)];
+
+        conf.style.animation = "fallCrazy " + (2 + Math.random() * 2) + "s linear forwards";
+
+        document.body.appendChild(conf);
+
+        setTimeout(() => conf.remove(), 4000);
+
+    }
+
+    // Floating hearts
+
+    for (let i = 0; i < 40; i++) {
+
+        let heart = document.createElement("div");
+
+        heart.innerHTML = "💗";
+
+        heart.style.position = "fixed";
+
+        heart.style.left = Math.random() * 100 + "vw";
+
+        heart.style.top = "100vh";
+
+        heart.style.fontSize = (20 + Math.random() * 20) + "px";
+
+        heart.style.animation = "floatCrazy " + (3 + Math.random() * 2) + "s ease-out forwards";
+
+        document.body.appendChild(heart);
+
+        setTimeout(() => heart.remove(), 5000);
+
+    }
+
 });
 </script>
 </body>
 </html>
+ 
 
  
+
 
